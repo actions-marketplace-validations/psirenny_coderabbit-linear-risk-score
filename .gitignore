@@ -1,0 +1,9 @@
+.DS_Store
+.env.*.local
+.env.local
+.pnpm-store
+.tscache
+.turbo
+coverage
+node_modules
+TEST-MATRIX.md

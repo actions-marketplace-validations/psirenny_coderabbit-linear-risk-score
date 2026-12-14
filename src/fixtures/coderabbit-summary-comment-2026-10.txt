@@ -1,0 +1,15 @@
+<!-- This is an auto-generated comment: summarize by coderabbit.ai -->
+<!-- walkthrough_start -->
+
+## Walkthrough
+
+Adds a retry to the webhook sender and logs each failed attempt.
+
+<!-- walkthrough_end -->
+<!-- final_review_risk_start -->
+**Merge Risk:** **🟡 Moderate** · up to `294f0`
+<!-- final_review_risk_coverage:{"sourceCommitId":"294f083a5327a7cdb2f8cbf90a93b625a38021bd","coveredCommitId":"294f083a5327a7cdb2f8cbf90a93b625a38021bd","kind":"reviewed"} -->
+
+This retries **failed** webhook deliveries in `sendWebhook`. A retry can now send the same event twice if the
+receiver times out after accepting it.
+<!-- final_review_risk_end -->

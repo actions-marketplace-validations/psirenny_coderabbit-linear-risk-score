@@ -1,0 +1,21 @@
+<!-- This is an auto-generated comment: summarize by coderabbit.ai -->
+<!-- walkthrough_start -->
+
+## Walkthrough
+
+Adds a retry to the webhook sender and logs each failed attempt.
+
+<!-- walkthrough_end -->
+<details>
+<summary><strong>Merge Risk:</strong> <strong>Moderate</strong> · up to <code>294f0</code></summary>
+
+<!-- final_review_risk_start -->
+<!-- final_review_risk_label
+**Merge Risk:** **🟡 Moderate** · up to `294f0`
+-->
+<!-- final_review_risk_coverage:{"sourceCommitId":"294f083a5327a7cdb2f8cbf90a93b625a38021bd","coveredCommitId":"294f083a5327a7cdb2f8cbf90a93b625a38021bd","kind":"reviewed"} -->
+
+[View Merge Risk details in Change Stack](https://app.coderabbit.ai/change-stack/octo/repo/pull/5/overview)
+<!-- final_review_risk_end -->
+
+</details>

@@ -1,0 +1,23 @@
+name: CodeRabbit Merge Risk
+on:
+  issue_comment:
+    types:
+      - created
+      - edited
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.issue.number }}-${{ github.event.comment.user.login }}
+permissions: {}
+jobs:
+  sync-merge-risk:
+    if: contains(github.event.comment.body, 'final_review_risk_start')
+    name: "CodeRabbit: Sync Merge Risk"
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Checkout Git repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Sync CodeRabbit Merge Risk to Linear Risk Score
+        uses: ./

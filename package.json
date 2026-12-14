@@ -1,0 +1,95 @@
+{
+  "name": "coderabbit-linear-risk-score",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Linear’s pull request risk score from CodeRabbit’s Merge Risk.",
+  "keywords": [
+    "coderabbit",
+    "github-action",
+    "github-app",
+    "linear",
+    "pull-request",
+    "risk",
+    "risk-score",
+    "vercel"
+  ],
+  "homepage": "https://github.com/psirenny/coderabbit-linear-risk-score#readme",
+  "bugs": {
+    "url": "https://github.com/psirenny/coderabbit-linear-risk-score/issues"
+  },
+  "license": "MIT",
+  "author": "Dennis Torres <djtorres@protonmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/psirenny/coderabbit-linear-risk-score.git"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    "./cloudflare": "./dist/webhooks/cloudflare.js",
+    "./vercel": "./dist/webhooks/vercel.js"
+  },
+  "scripts": {
+    "actionlint:check": "github-actionlint",
+    "build": "tsdown",
+    "check-all": "turbo run check",
+    "fix": "pnpm run oxfmt:fix && pnpm run oxlint:fix && pnpm run markdownlint:fix",
+    "markdownlint:check": "markdownlint-cli2",
+    "markdownlint:fix": "markdownlint-cli2 --fix",
+    "npmpkgjsonlint:check": "npmPkgJsonLint .",
+    "oxfmt:check": "oxfmt --check .",
+    "oxfmt:fix": "oxfmt .",
+    "oxlint:check": "oxlint --type-aware --max-warnings 0",
+    "oxlint:fix": "oxlint --fix --type-aware --max-warnings 0",
+    "release": "changeset git-tag",
+    "renovateconfig:check": "renovate-config-validator --strict",
+    "test": "vitest run",
+    "typescript:check": "tsc --noEmit",
+    "v8r:check": "v8r \"**/*.json\" \"**/*.yaml\"",
+    "version": "changeset version"
+  },
+  "dependencies": {
+    "@actions/core": "^3.0.1",
+    "@actions/github": "^9.1.1",
+    "@octokit/app": "^16.1.5",
+    "@octokit/webhooks": "^14.3.0",
+    "@t3-oss/env-core": "^0.13.11",
+    "cli-truncate": "^6.2.0",
+    "collapse-white-space": "^2.1.0",
+    "mdast-util-from-markdown": "^2.1.0",
+    "mdast-util-to-string": "^4.0.0",
+    "sentence-splitter": "^5.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@changesets/changelog-github": "1.0.1",
+    "@changesets/cli": "3.0.3",
+    "@types/node": "26.6.6",
+    "@vitest/coverage-v8": "5.1.0",
+    "emulate": "0.15.0",
+    "github-actionlint": "1.7.12",
+    "markdownlint": "0.42.1",
+    "markdownlint-cli2": "0.24.0",
+    "miniflare": "5.20261207.1",
+    "npm-package-json-lint": "11.0.1",
+    "npm-package-json-lint-config-default": "10.0.0",
+    "oxfmt": "0.78.0",
+    "oxlint": "1.93.0",
+    "oxlint-tsgolint": "7.0.2006",
+    "renovate": "44.227.4",
+    "renovate-changesets": "1.0.9",
+    "tsdown": "0.23.7",
+    "turbo": "2.11.10",
+    "typescript": "7.0.2",
+    "v8r": "6.1.0",
+    "vite": "8.4.0",
+    "vitest": "5.1.0",
+    "yaml": "2.9.1"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@12.18.0"
+}

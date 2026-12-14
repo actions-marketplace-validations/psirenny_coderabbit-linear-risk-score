@@ -1,0 +1,72 @@
+name: Renovate
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+    inputs:
+      is-dry-run:
+        description: Whether this is a dry run. If true, Renovate will resolve updates without opening pull requests.
+        type: boolean
+        default: false
+      log-level:
+        description: The log level to use for Renovate.
+        type: choice
+        default: info
+        options:
+          - trace
+          - debug
+          - info
+          - warn
+          - error
+          - fatal
+concurrency:
+  cancel-in-progress: true
+  group: renovate
+permissions:
+  contents: read
+jobs:
+  renovate:
+    name: Renovate
+    runs-on: ubuntu-slim
+    timeout-minutes: 15
+    steps:
+      - name: Checkout Git repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - name: Install PNPM and Node.js dependencies
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          cache: true
+          run_install: true
+      - id: release-bot-token
+        name: Mint psirenny Bot installation token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ vars.RELEASE_BOT_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_APP_PRIVATE_KEY }}
+      - name: Run Renovate
+        env:
+          LOG_FILE: ${{ runner.temp }}/renovate.log
+          LOG_FILE_LEVEL: warn
+          LOG_LEVEL: ${{ inputs.log-level }}
+          RENOVATE_ALLOWED_COMMANDS:
+            '["^pnpm install --frozen-lockfile --ignore-scripts$", "^pnpm renovate-changesets$", "^pnpm run oxfmt:fix$",
+            "^pnpm run build$"]'
+          RENOVATE_BINARY_SOURCE: global
+          RENOVATE_DRY_RUN: ${{ inputs.is-dry-run == true && 'full' || '' }}
+          RENOVATE_GITHUB_COM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RENOVATE_REPOSITORIES: ${{ github.repository }}
+          RENOVATE_TOKEN: ${{ steps.release-bot-token.outputs.token }}
+        run: pnpm exec renovate
+      - name: Assert Renovate reported no warnings or errors
+        if: ${{ !cancelled() }}
+        env:
+          log_file_path: ${{ runner.temp }}/renovate.log
+        run: |
+          if [[ -s "${log_file_path}" ]]; then
+            cat "${log_file_path}"
+            exit 1
+          fi

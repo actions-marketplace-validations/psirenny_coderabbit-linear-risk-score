@@ -1,0 +1,72 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "automerge": true,
+  "commitMessageExtra": "to `{{#if isPinDigest}}{{{newDigestShort}}}{{else}}{{#if isMajor}}{{prettyNewMajor}}{{else}}{{#if isSingleVersion}}{{prettyNewVersion}}{{else}}{{#if newValue}}{{{newValue}}}{{else}}{{{newDigestShort}}}{{/if}}{{/if}}{{/if}}{{/if}}`",
+  "commitMessageTopic": "`{{{depName}}}`",
+  "dependencyDashboard": true,
+  "extends": [
+    "config:recommended",
+    "security:minimumReleaseAgeNpm",
+    "helpers:pinGitHubActionDigests",
+    ":configMigration",
+    "abandonments:recommended"
+  ],
+  "gitAuthor": "psirenny-bot[bot] <328334403+psirenny-bot[bot]@users.noreply.github.com>",
+  "gitIgnoredAuthors": ["328334403+psirenny-bot[bot]@users.noreply.github.com"],
+  "ignorePresets": ["group:monorepos", "group:recommended"],
+  "labels": ["Maintenance"],
+  "packageRules": [
+    {
+      "description": "Update Changesets together.",
+      "groupName": "changesets",
+      "groupSlug": "changesets",
+      "matchPackageNames": ["@changesets/**", "changesets/action"]
+    },
+    {
+      "description": "Group Vitest and its coverage provider together. The provider checks the installed Vitest major and fails the test run against a different one, so upgrading either side alone breaks CI. Precedes the update-type rules so non-major updates still batch into the non-major group.",
+      "groupName": "vitest",
+      "groupSlug": "vitest",
+      "matchPackageNames": ["@vitest/**", "vitest"]
+    },
+    {
+      "description": "Update every major dependency individually.",
+      "automerge": false,
+      "matchUpdateTypes": ["major"]
+    },
+    {
+      "description": "Update every non-major dev dependency together. That's everything the action doesn't bundle, including GitHub Actions and Node.js.",
+      "groupName": "non-major dev dependencies",
+      "groupSlug": "non-major-dev",
+      "matchUpdateTypes": ["bump", "digest", "minor", "patch", "pin", "pinDigest", "replacement", "rollback"]
+    },
+    {
+      "description": "Update every non-major production dependency together, apart from dev dependencies, because the action bundles them into dist and runs them.",
+      "groupName": "non-major production dependencies",
+      "groupSlug": "non-major-production",
+      "matchDepTypes": ["dependencies"],
+      "matchUpdateTypes": ["bump", "digest", "minor", "patch", "pin", "pinDigest", "replacement", "rollback"]
+    },
+    {
+      "description": "Leave the actions in gh-aw’s compiled workflows alone, because `gh aw compile` generates them.",
+      "enabled": false,
+      "matchFileNames": [".github/workflows/*.lock.yml"]
+    }
+  ],
+  "platformAutomerge": true,
+  "platformCommit": "enabled",
+  "postUpdateOptions": ["pnpmDedupe"],
+  "postUpgradeTasks": {
+    "commands": [
+      "pnpm install --frozen-lockfile --ignore-scripts",
+      "pnpm renovate-changesets",
+      "pnpm run oxfmt:fix",
+      "pnpm run build"
+    ],
+    "dataFileTemplate": "{{{toJSON upgrades}}}",
+    "executionMode": "branch"
+  },
+  "prConcurrentLimit": 0,
+  "prHourlyLimit": 0,
+  "rebaseWhen": "behind-base-branch",
+  "timezone": "America/New_York"
+}

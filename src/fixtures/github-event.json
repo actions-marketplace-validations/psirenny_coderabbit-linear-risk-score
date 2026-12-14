@@ -1,0 +1,6 @@
+{
+  "action": "edited",
+  "comment": { "id": 1, "user": { "login": "coderabbitai[bot]" } },
+  "issue": { "number": 1, "pull_request": { "url": "https://api.github.com/repos/octo/repo/pulls/1" } },
+  "repository": { "name": "repo", "owner": { "login": "octo" } }
+}

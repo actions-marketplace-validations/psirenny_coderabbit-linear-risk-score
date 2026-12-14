@@ -1,0 +1,35 @@
+name: CodeRabbit → Linear Risk Score
+description: Syncs a CodeRabbit Merge Risk to a Linear Risk Score.
+author: Dennis Torres
+branding:
+  color: orange
+  icon: shield
+inputs:
+  github-token:
+    description: >-
+      The token used to read and write pull request comments. Keep the default: the action finds its earlier comment by
+      the github-actions[bot] login used by this token.
+    default: ${{ github.token }}
+  coderabbit-merge-risk-level-minimal:
+    description: >-
+      The Linear Risk Level for a `Minimal` Merge Risk from CodeRabbit: `low`, `typical`, `high` or `very-high`.
+    default: low
+  coderabbit-merge-risk-level-low:
+    description: >-
+      The Linear Risk Level for a `Low` Merge Risk from CodeRabbit: `low`, `typical`, `high` or `very-high`.
+    default: low
+  coderabbit-merge-risk-level-moderate:
+    description: >-
+      The Linear Risk Level for a `Moderate` Merge Risk from CodeRabbit: `low`, `typical`, `high` or `very-high`.
+    default: typical
+  coderabbit-merge-risk-level-high:
+    description: >-
+      The Linear Risk Level for a `High` Merge Risk from CodeRabbit: `low`, `typical`, `high` or `very-high`.
+    default: high
+  coderabbit-merge-risk-level-critical:
+    description: >-
+      The Linear Risk Level for a `Critical` Merge Risk from CodeRabbit: `low`, `typical`, `high` or `very-high`.
+    default: very-high
+runs:
+  using: node24
+  main: dist/main.js

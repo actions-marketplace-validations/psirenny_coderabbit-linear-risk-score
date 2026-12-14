@@ -1,0 +1,6 @@
+.git/
+.vscode/
+pnpm-lock.yaml
+renovate.json
+src/fixtures/*.json
+.github/aw/actions-lock.json

@@ -1,0 +1,46 @@
+name: Changesets version
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .changeset/**
+  workflow_dispatch: {}
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+jobs:
+  changesets:
+    name: "Changesets: Version"
+    runs-on: ubuntu-slim
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout Git repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+      - name: Install PNPM and Node.js dependencies
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+        with:
+          cache: true
+          run_install: true
+      - id: release-bot-token
+        name: Mint psirenny Bot installation token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ vars.RELEASE_BOT_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_BOT_APP_PRIVATE_KEY }}
+      - name: Changesets — Open or update a Release pull request
+        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        with:
+          commit-message: Release 🚀
+          # The action ignores a `GITHUB_TOKEN` environment variable, so the psirenny Bot token has
+          # to be passed explicitly. A push made with the default `GITHUB_TOKEN` doesn’t trigger
+          # other workflows, so the Release pull request would never run CI.
+          github-token: ${{ steps.release-bot-token.outputs.token }}
+          pr-title: Release 🚀
+          version-script: pnpm run version
