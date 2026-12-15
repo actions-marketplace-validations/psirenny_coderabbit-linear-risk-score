@@ -152,10 +152,6 @@ export const run = async ({
   octokit,
   payload,
 }: {
-  /**
-   * Get the login `octokit` posts as, so we can find our earlier risk score comment. It’s only called for comments with
-   * a Merge Risk.
-   */
   getAuthor: () => Promise<string> | string;
   levels: CodeRabbitMergeRiskLevelToLinearRiskScoreLevel;
   octokit: ReturnType<typeof getOctokit>;

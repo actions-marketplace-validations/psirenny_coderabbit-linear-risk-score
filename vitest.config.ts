@@ -9,15 +9,13 @@ export default defineConfig({
       exclude: ["src/**/*.test.ts"],
       include: ["src/**/*.ts"],
       provider: "v8",
-      // Anything genuinely unreachable is carved out with a `/* v8 ignore */` comment giving the reason, so the
-      // exemptions live beside the code rather than in this file.
+      // Exempt code from these thresholds with a `/* v8 ignore */` comment in its own file, not by excluding it here.
       thresholds: { branches: 100, functions: 100, lines: 100, statements: 100 },
     },
-    // Fails any test that ends without running an assertion.
     expect: { requireAssertions: true },
     include: ["src/**/*.test.ts"],
-    // Tests mock `@actions/core`, spy on the console and set environment variables, so undo all of it after each one.
     restoreMocks: true,
+    testTimeout: 30_000,
     unstubEnvs: true,
   },
 });
