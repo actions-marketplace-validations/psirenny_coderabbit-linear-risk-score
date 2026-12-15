@@ -13,6 +13,7 @@ export default defineConfig({
   hash: false,
   outDir: "dist",
   outExtensions: () => ({ js: ".js" }),
+  outputOptions: { charset: "ascii" },
   platform: "node",
   target: "node24",
 });
