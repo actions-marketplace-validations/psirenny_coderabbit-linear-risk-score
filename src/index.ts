@@ -106,9 +106,12 @@ export const extractCodeRabbitMergeRisk = (commentBody: string): CodeRabbitMerge
   const explanationRegex = /final_review_risk_coverage:.*? -->(?<explanation>[\s\S]*)/u;
   const explanationMarkdown = explanationRegex.exec(section)?.groups?.explanation ?? "";
 
+  // CodeRabbit doesn’t localize this string. For real, you’ll see it prepended to an explanation in a different language.
+  const pathFiltersNotice = "Path filters excluded changed files. This rating applies only to the assessed changes.";
+
   // “” ← “[View Merge Risk details in Change Stack](https://app.coderabbit.ai/…)”
   const linkLineRegex = /^[ \t]*\[[^\]\n]*\]\([^)\n]*\)[ \t]*$/gmu;
-  const explanation = stripMarkdown(explanationMarkdown.replaceAll(linkLineRegex, ""));
+  const explanation = stripMarkdown(explanationMarkdown.replaceAll(linkLineRegex, "").replace(pathFiltersNotice, ""));
 
   if (gitCommitSha === undefined) {
     throw new Error("CodeRabbit’s Merge Risk Git commit SHA wasn’t found.");
