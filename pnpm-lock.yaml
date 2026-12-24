@@ -202,7 +202,7 @@ importers:
         version: 0.13.11(typescript@7.1.2)(zod@4.6.7)
       '@vercel/connect':
         specifier: ^3.0.0
-        version: 3.0.5
+        version: 3.0.6
       cli-truncate:
         specifier: ^6.2.0
         version: 6.2.1
@@ -265,11 +265,11 @@ importers:
         specifier: 7.1.2000
         version: 7.1.2000
       renovate:
-        specifier: 45.44.4
-        version: 45.44.4(supports-color@7.2.0)(typanion@3.14.0)
+        specifier: 45.44.5
+        version: 45.44.5(supports-color@7.2.0)(typanion@3.14.0)
       renovate-changesets:
-        specifier: 1.1.1
-        version: 1.1.1(@changesets/cli@3.2.0)
+        specifier: 1.1.2
+        version: 1.1.2(@changesets/cli@3.2.0)
       tsdown:
         specifier: 0.23.11
         version: 0.23.11(typescript@7.1.2)
@@ -578,8 +578,8 @@ packages:
   '@cloudflare/workers-types@5.20261216.1':
     resolution: {integrity: sha512-/mL94z0tfDmCqzcRegW8hJ/O8R8qMXXcTISmmmbWWVg7+t3m9O7s4h9o+NeIES5ZQH1i7C/rx6jg4Z4W5AgATw==}
 
-  '@containerbase/base@15.1.50':
-    resolution: {integrity: sha512-bl3qq3i3e325vKBLo/76lTsQ7M/zJDEmsh55pwxgK01MDdeus5MoPs7E1cNNox/DNSxTK4DRPz8K7orthjkiSA==}
+  '@containerbase/base@15.1.52':
+    resolution: {integrity: sha512-FWUNFFFxbd3NkDf+jYsXEaffo18rnlGNXg9VSU4m3Ru/vZafruDWzwkFdFvryz+gOdLyX2Zc78F+AQNQN4oPaw==}
     engines: {node: '>=24.10.0'}
     peerDependencies:
       zod: ^4.0.0
@@ -1481,8 +1481,8 @@ packages:
       '@opentelemetry/api':
         optional: true
 
-  '@renovatebot/base-image@14.16.12':
-    resolution: {integrity: sha512-ufR0GhafQnz+dcsuDfsUR/crvNoTY1ZSQK+aXteHa/abCl1YBpw59GFbCQk3Bm6HStG4UM4dgLcGwihFUwQlog==}
+  '@renovatebot/base-image@14.16.13':
+    resolution: {integrity: sha512-u+wuVg4vSaq/sBrV+y3/bGZadLBk2CUbl5Y8XSxapF8g2WR/bJg6pq6vBL0eRXxsNSstBfdslfE+iz7VNOpgTQ==}
     engines: {node: '>=24.10.0'}
     peerDependencies:
       zod: ^4.0.0
@@ -1955,15 +1955,15 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@vercel/cli-config@0.6.1':
-    resolution: {integrity: sha512-2hW9CjHi0Ry+94F6BKIqVJg3s5X9Pe80AOHns3lNHaM3R/GLh5xVsOi0sY2uo97Vd6F50OmKaYKYt12BdMF5Ww==}
+  '@vercel/cli-config@0.6.2':
+    resolution: {integrity: sha512-sP+ufZMu6n6b+ygKRqx7FVmx1LUOV6nJa/fLOwsSALLZrPOQNHMwKGcXEOQzmtQmc0YloNGKCwI2Ak8Ipl5uWA==}
 
-  '@vercel/cli-exec@2.0.2':
-    resolution: {integrity: sha512-aHF6cO0yruJlX3qAQ3PvPMmOE089gIeWCMFmfqSXOpFPtBaHkh8Tdf2+k7dFDW8qzjWNpG9i7vFNrsYO2m8ywA==}
+  '@vercel/cli-exec@2.0.3':
+    resolution: {integrity: sha512-f/+6FjpGtKIOig5KMHDFnTQvXiSbH0xoTBPURBOmfGIzCzlmvZ4TOR8XRIXqSRobEvvEkKSU4qg/lx8ILauv8g==}
     engines: {node: '>= 22'}
 
-  '@vercel/connect@3.0.5':
-    resolution: {integrity: sha512-hb6lIyVcNYZker0mu9CZhdfWk1FvAEJYmDYrvMsh89keh/EOkRT0qdSTeYMF/1UyY7YlEEaSg8+HDs4/YzdRgQ==}
+  '@vercel/connect@3.0.6':
+    resolution: {integrity: sha512-YbiaImv/mepAvkfwXkNy6huHz0HtxwpQPfcswp62rsRMmyPS8hBI+xe9ga5wkhGYy8mDUV9+o7N5L4Y4JyKVgQ==}
     engines: {node: '>= 22'}
     peerDependencies:
       '@ai-sdk/mcp': ^1 || ^2
@@ -1993,8 +1993,8 @@ packages:
     resolution: {integrity: sha512-Rwws1yZjVQvDpVJzHQPcAJdAVlhLOZIF4+nbhczKa+DXv013UD+mf8IYkKYyxaCjMgd/mhAD1w27fsyv7QwsTA==}
     engines: {node: '>= 22'}
 
-  '@vercel/oidc@6.0.5':
-    resolution: {integrity: sha512-frCQiD5rDju6uRC1ITbF7T3rqkyejazmN6CpEyGe9ezJk0mpVhZ6MV1LEdpp6v6WBvJq41JhzEdfqu8v5kPH1g==}
+  '@vercel/oidc@6.0.6':
+    resolution: {integrity: sha512-Uxn9FveR+beFGxi0jVTrmSOLlQOrIzFjMs54Wyu+2ip5W/ZDZ8z2/2kwND8qajDelonwLn6fR3NURKOocl4RvA==}
     engines: {node: '>= 22'}
 
   '@vitest/coverage-v8@5.1.2':
@@ -4023,15 +4023,15 @@ packages:
   remark@15.0.1:
     resolution: {integrity: sha512-Eht5w30ruCXgFmxVUSlNWQ9iiimq07URKeFS3hNc8cUWy1llX4KDWfyEDZRycMc+znsN9Ux5/tJ/BFdgdOwA3A==}
 
-  renovate-changesets@1.1.1:
-    resolution: {integrity: sha512-lBKN/IYC42uXcE2Es4XHJTj+mF4kNKPteioSxT4xd0zPi5OY/zJQp4jD4KDxGhGuGXNBpsgC7Hu/6uh2KwELLA==}
+  renovate-changesets@1.1.2:
+    resolution: {integrity: sha512-x8Lsi9vWaK4b+amAmKvnv+uMgu+EN9rZ+YCQdAKNA/1eV593Hsggc1FSZNawYVxgFtbgtnDVmXLyAssDK0L6dQ==}
     engines: {node: ^24 || >=26}
     hasBin: true
     peerDependencies:
       '@changesets/cli': ^3
 
-  renovate@45.44.4:
-    resolution: {integrity: sha512-mPcCfE2atjcUICCawV4DdkB9aFHnOxGPOW3Yal0kexBDwyO+AL9FotpWoV1iGkMCfL7OxWKPxr83/oW5VwfeoQ==}
+  renovate@45.44.5:
+    resolution: {integrity: sha512-pg8S6YrEwtieS8DqWvgpm4kvOdfTgk/jztgrWobD7kvvbC7PlCJaND34rd3P7EKw/e8IFcERlQKARTLk+HBFpA==}
     engines: {node: ^24.22.3 || ^26.13.1, pnpm: ^11.0.0}
     hasBin: true
 
@@ -5329,7 +5329,7 @@ snapshots:
 
   '@cloudflare/workers-types@5.20261216.1': {}
 
-  '@containerbase/base@15.1.50(zod@4.6.7)':
+  '@containerbase/base@15.1.52(zod@4.6.7)':
     dependencies:
       semver: 7.8.6
     optionalDependencies:
@@ -6092,9 +6092,9 @@ snapshots:
     optionalDependencies:
       '@opentelemetry/api': 1.10.0
 
-  '@renovatebot/base-image@14.16.12(zod@4.6.7)':
+  '@renovatebot/base-image@14.16.13(zod@4.6.7)':
     dependencies:
-      '@containerbase/base': 15.1.50(zod@4.6.7)
+      '@containerbase/base': 15.1.52(zod@4.6.7)
     optionalDependencies:
       zod: 4.6.7
 
@@ -6114,7 +6114,7 @@ snapshots:
 
   '@renovatebot/osv-offline-db@4.5.13(supports-color@7.2.0)(zod@4.6.7)':
     dependencies:
-      '@containerbase/base': 15.1.50(zod@4.6.7)
+      '@containerbase/base': 15.1.52(zod@4.6.7)
       debug: 4.4.3(supports-color@7.2.0)
     transitivePeerDependencies:
       - supports-color
@@ -6432,28 +6432,28 @@ snapshots:
   '@typescript/typescript-win32-x64@7.1.2':
     optional: true
 
-  '@vercel/cli-config@0.6.1':
+  '@vercel/cli-config@0.6.2':
     dependencies:
       xdg-app-paths: 5.1.0
       zod: 4.6.7
 
-  '@vercel/cli-exec@2.0.2':
+  '@vercel/cli-exec@2.0.3':
     dependencies:
       execa: 5.1.1
 
-  '@vercel/connect@3.0.5':
+  '@vercel/connect@3.0.6':
     dependencies:
-      '@vercel/oidc': 6.0.5
+      '@vercel/oidc': 6.0.6
       '@vercel/oidc-verify': 1.0.2
 
   '@vercel/oidc-verify@1.0.2':
     dependencies:
       jose: 5.10.0
 
-  '@vercel/oidc@6.0.5':
+  '@vercel/oidc@6.0.6':
     dependencies:
-      '@vercel/cli-config': 0.6.1
-      '@vercel/cli-exec': 2.0.2
+      '@vercel/cli-config': 0.6.2
+      '@vercel/cli-exec': 2.0.3
 
   '@vitest/coverage-v8@5.1.2(vitest@5.1.2)':
     dependencies:
@@ -8712,7 +8712,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  renovate-changesets@1.1.1(@changesets/cli@3.2.0):
+  renovate-changesets@1.1.2(@changesets/cli@3.2.0):
     dependencies:
       '@changesets/cli': 3.2.0
       '@changesets/config': 4.1.0
@@ -8725,7 +8725,7 @@ snapshots:
       yargs: 18.2.0
       zod: 4.6.7
 
-  renovate@45.44.4(supports-color@7.2.0)(typanion@3.14.0):
+  renovate@45.44.5(supports-color@7.2.0)(typanion@3.14.0):
     dependencies:
       '@aws-sdk/client-codecommit': 3.1176.0
       '@aws-sdk/client-ec2': 3.1176.0
@@ -8758,7 +8758,7 @@ snapshots:
       '@pnpm/parse-overrides': 1001.0.4
       '@qnighy/marshal': 0.1.3
       '@redis/client': 6.4.0(@opentelemetry/api@1.10.0)
-      '@renovatebot/base-image': 14.16.12(zod@4.6.7)
+      '@renovatebot/base-image': 14.16.13(zod@4.6.7)
       '@renovatebot/detect-tools': 5.0.0
       '@renovatebot/good-enough-parser': 4.0.3
       '@renovatebot/osv-offline': 4.5.13(supports-color@7.2.0)(zod@4.6.7)
